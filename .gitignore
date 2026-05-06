@@ -1,0 +1,19 @@
+p_box/
+
+# p_box/.pio
+# p_box/.vscode/.browse.c_cpp.db*
+# p_box/.vscode/c_cpp_properties.json
+# p_box/.vscode/launch.json
+# p_box/.vscode/ipch
+# p_box/src/secrets.h
+
+p_box.ino
+
+pi_server/db_login.py
+pi_server/templates/
+
+### Python ###
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
