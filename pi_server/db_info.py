@@ -14,9 +14,16 @@ def db_is_online(timeout=3):
         sock.settimeout(timeout)
         result = sock.connect_ex((db_login.DB_HOST, int(db_login.DB_PORT)))
         sock.close()
-        return result == 0
-    except socket.error:
+        if result == 0:
+            print("Database is online")
+            return True
+        else:
+            print(f"Database is NOT online - error code: {result}")
+            return False
+    except socket.error as e:
+        print(f"DB Socket error: {e}")
         return False
+        
 
 def db_connection():
     """Attempts to connect to the Postgre database given the provided 

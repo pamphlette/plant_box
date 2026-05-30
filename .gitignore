@@ -1,6 +1,5 @@
-
-
-p_box/
+venv/
+p_box/src/secrets.h
 
 # p_box/.pio
 # p_box/.vscode/.browse.c_cpp.db*
