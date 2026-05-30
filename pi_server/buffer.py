@@ -24,6 +24,7 @@ def add_to_file(entry):
     """Append a single sensor reading (dict) to the buffer as a JSON line."""
     with open(BUFFER_FILE, 'a') as file:
         file.write(json.dumps(entry) + '\n')
+    print("Added data to buffer file")
 
 
 def read_buffer_file():

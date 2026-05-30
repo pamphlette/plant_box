@@ -28,7 +28,7 @@ def log():
 
 @app.route('/')
 def hello():
-    return 'the pi server is cooking'
+    return 'the pi server is cooking!'
 
 
 def check_data(data):
@@ -37,7 +37,7 @@ def check_data(data):
     hum = data.get("hum")
 
     if temp is None or hum is None:
-        return "Bad Request: missing temp or hum", 400
+        return "Bad ESP Request: missing temp or hum", 400
 
     try:
         temp = float(temp)
@@ -45,12 +45,11 @@ def check_data(data):
     except (ValueError, TypeError):
         return "Bad Request: temp and hum must be numeric", 400
     
-    print(f"received temp: {temp}")
-    print(f"received hum: {hum}\n")
+    print(f"received temp: {temp}, hum: {hum}\n")
 
 
 def handle_data(data):
-    print("Attempting to post data:", json.dumps(data, indent=2))
+    print("Attempting to post the following data:", json.dumps(data, indent=2))
     
     # if computer is online, push directly to DB
     if db_info.db_is_online():
@@ -59,14 +58,13 @@ def handle_data(data):
             buffer.flush_to_db(conn)        # opportunistic flush if DB online
             db_info.add_data(conn, data)    # then append new data
             conn.close()
-            print("Successfully flushed buffer and posted to DB")
         except Exception as e:
             print(f"DB error: {e}")
             buffer.add_to_file(data)        # fall back to buffer if DB call fails
     else:
-        print("DB offline, buffering")
+        print("DB offline, adding to buffer...")
         buffer.add_to_file(data)            # park in DB if offline
 
 if __name__ == "__main__":
     # For HTTPS: generate cert.pem and key.pem with openssl
-    app.run(host="0.0.0.0", port=5001)
+    app.run(host="0.0.0.0", port=5000)

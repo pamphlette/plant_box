@@ -1,0 +1,8 @@
+# note: unless the DB is hosted on the same device that is running the server the DB_HOST IP can change
+# to prevent unexpected issues from a new IP assigned by your router, set up an IP lease in its settings
+
+DB_NAME = "your_db_name"
+DB_USER = "raspberry_pi"
+DB_PASSWORD = "12345678"
+DB_HOST = "Database IP"
+DB_PORT = "1234"

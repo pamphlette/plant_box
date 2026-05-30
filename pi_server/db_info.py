@@ -60,7 +60,7 @@ def add_data(conn, data):
         INSERT INTO sensor_data (read, temp, hum) VALUES
 	    (%s, %s, %s);""", (date_time, temp, hum))
 
-    print("Data added")
+    print("Successfully posted data to DB")
     cur.close()
     conn.commit()
 
@@ -76,7 +76,7 @@ def bulk_insert_data(conn, data):
 
     conn.commit()
     cur.close()
-    print(f"{len(rows)} rows inserted into DB \"sensor_data\"")
+    print(f"{len(rows)} rows from buffer file inserted into DB \"sensor_data\"")
 
 # read all values from data
 def read_data(conn):
