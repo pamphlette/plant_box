@@ -2,7 +2,6 @@
 #include <Arduino.h>
 
 //QUESTION: Why is the sensor library requested in the .h file and not here?
-
 //TODO: what happens if the value returned by get_temp_hum is nan?
 
 // Create sht31 object — this lives here in memory alone
@@ -15,25 +14,31 @@ void check_temp_hum_sensor() {
   }
 }
 
+// record and return sensor measurements
 temp_hum get_temp_hum() {
 
   temp_hum measurement;
   measurement.temp = sht31.readTemperature();
   measurement.hum = sht31.readHumidity();
 
-  if (! isnan(measurement.temp)) {                        // check if 'is not a number'
-    if (Serial) Serial.print("Temp *C = "); 
-    if (Serial) Serial.print(measurement.temp); 
-    if (Serial) Serial.print("\t\t");
-  } else { 
-    if (Serial) Serial.println("Failed to read temperature");
+    if (Serial) Serial.printf(
+      "SENSOR READ: Temp *C = %.2f \t Hum. %% = %.2f\n\n", 
+      measurement.temp, measurement.hum); 
+
+  return measurement;                               
+}
+
+// report if any part of the measurement fails, otherwise return true
+bool measurement_snitch(temp_hum measurement) {
+
+  if (isnan(measurement.temp)){
+    if (Serial) Serial.printf("Temp read failure");
+    return false;
   }
-  
-  if (! isnan(measurement.hum)) {                         // check if 'is not a number'
-    if (Serial) Serial.print("Hum. % = "); 
-    if (Serial) Serial.println(measurement.hum);
-  } else {
-    if (Serial) Serial.println("Failed to read humidity");
+  if (isnan(measurement.hum)){
+    if (Serial) Serial.printf("Humidity read failure");
+    return false;
   }
-  return measurement;                                     // return values
+
+  return true;
 }

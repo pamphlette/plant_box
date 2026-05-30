@@ -14,3 +14,4 @@ extern Adafruit_SHT31 sht31;
 // Function declarations
 void check_temp_hum_sensor();
 temp_hum get_temp_hum();
+bool measurement_snitch(temp_hum measurement);
