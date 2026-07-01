@@ -6,8 +6,6 @@
 #include "error_pixel.h"
 #include "p_box_client.h"
 
-// TODO: create functions to connect + post data to pi server
-// TODO: set up sensor readings + posting schedule
 // TODO: set up communication & check-ins to/from phone
 // TODO: wean from computer
 // TODO: include neopixel as a way to check for errors before display board is up?
@@ -25,7 +23,7 @@ const int BUTTON_PIN = 9;                         // record button state
 #define HUMIDITY_LIMIT_LOWER 70                   // threshold to turn off the fan
 
 bool last_button_state = 0;                       // previous state from BUTTON_PIN
-const unsigned long REPORT_INTERVAL = 5*60*1000;  // post to server frequency
+const unsigned long REPORT_INTERVAL = 10*60*1000; // post to server frequency
 const unsigned long SENSOR_INTERVAL = 60*1000;    // sensor read frequency
 unsigned long last_server_post = 0;
 unsigned long last_sensor_read = 0;
@@ -41,15 +39,15 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLDOWN);            // BUTTON_PIN is 0 until pressed
   last_button_state = digitalRead(BUTTON_PIN);
 
-  #if defined(NEOPIXEL_POWER)                     // set pixel pin to high
-    pinMode(NEOPIXEL_POWER, OUTPUT);              // #if allows this to be re-used for other boards
-    digitalWrite(NEOPIXEL_POWER, HIGH);
-  #endif
+  // #if defined(NEOPIXEL_POWER)                     // set pixel pin to high
+  //   pinMode(NEOPIXEL_POWER, OUTPUT);              // #if allows this to be re-used for other boards
+  //   digitalWrite(NEOPIXEL_POWER, HIGH);
+  // #endif
 
-  // try to connect to Serial for 10 seconds
+  // try to connect to Serial for 2 seconds
   Serial.begin(9600);
   uint32_t const start = millis();
-  while (!Serial && millis() - start < 10000);
+  while (!Serial && millis() - start < 2000);
   if (Serial) Serial.println("Serial monitor connection established!");
 
   // pixels.begin();                            // INITIALIZE NeoPixel strip object
@@ -80,6 +78,8 @@ void loop() {
   if (read_ok && (now - last_server_post >= REPORT_INTERVAL)) {
     last_server_post = now;
     post_data(reading.temp, reading.hum);
+    
+    if (!oled_available) check_oled();          // try to start OLED if off
   }
  
   // 2. adjust fan (on/off) as needed, or turn off if a sensor is misbehaving

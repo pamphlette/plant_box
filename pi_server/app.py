@@ -3,7 +3,7 @@
 # posts the reading, otherwise it stores it in a json file until active again
 
 from flask import Flask, request
-from datetime import datetime
+from datetime import datetime, timezone
 import buffer
 import db_info
 import json
@@ -20,7 +20,7 @@ def log():
     error = check_data(data)
     if error:
         return error
-    data["date_time"] = datetime.now().replace(microsecond=0).isoformat()      # add current date + time
+    data["date_time"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()      # add current date + time
 
     handle_data(data)
     return "OK", 200

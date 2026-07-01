@@ -23,7 +23,7 @@ void check_oled(){
 
   display.println(F("OLED OK"));          // visual startup check
   display.display();
-  delay(2000);   
+  delay(1000);   
   clear_scrn();
 }
 
