@@ -19,12 +19,12 @@ bool connect_wifi() {
 
 // post sensor reading to target api url, return false if failed
 bool post_data(float temp, float hum) {
+  if (Serial) Serial.println("Attempting to post data...");
 
-  if (WiFi.status() != WL_CONNECTED) return false;                    // no wifi
-  if (isnan(temp) || isnan(hum)) {
-    if (Serial) Serial.println("ERROR: Invalid data for post_data");  // bad data
+  if (WiFi.status() != WL_CONNECTED) {            // no wifi
+    if (Serial) Serial.println("Failed to post, no WIFI");
     return false;
-  }
+  }                   
 
   HTTPClient http;
   http.begin(API_URL);
