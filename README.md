@@ -4,9 +4,9 @@ This project maintains and track the microclimate in a plant growing bin for hig
 - **Raspberry Pi** running as a 24/7 server that exists to bridge the gap between the ESP & database. It accepts ESP measurements via an API, and stores them on a local file if the database is not accessible
 - **Postgres server + Grafana dashboard** hosted on a PC - when the PC is on, the database accepts sensor backlog data, from here the Grafana dashboard can update.
 
-**Grafana dashboard sample:**
+**Grafana dashboard sample**:
 <img width="1321" height="1189" alt="image" src="https://github.com/user-attachments/assets/5843d6db-eee6-49b9-8acf-03aafa420964" />
 
 
-**ESP32 Log sample:**
+**ESP32 Log sample** (accessed using the ESP's IP address):
 <img width="691" height="193" alt="image" src="https://github.com/user-attachments/assets/80242eb2-432d-4663-abb6-f895695a08d0" />
